@@ -43,6 +43,22 @@ The listings, prices and pictures that come with it are made up. To use real hom
 
 Every number is in `settings.toml`, so the rules can change without touching the code.
 
+## The math
+
+**Take-home pay** is a piecewise function. Each slice of income between two bracket edges is taxed at its own rate, across federal, state and payroll tables, after deductions and the pre-tax health premium. With salary $s$, rate $r_i$ and monthly premium $h$:
+
+$$T(s) = \frac{s - \sum_i r_i \cdot \text{slice}_i(s)}{12} - h$$
+
+**The rent limit** is two constraints, and the stricter one wins. The first is what a landlord will accept. The second is what's left to live on after bills $B$ and utilities $U$:
+
+$$R_{max} = \min\left(\frac{s}{36},\; 0.7\,T - B - U\right)$$
+
+**The match score** is a weighted sum. The budget part falls as a home's full monthly cost $C$ gets close to the limit:
+
+$$\text{score} = 55\,(1 - 0.3\,p) + \text{area} + \text{transit} + \text{wants}, \qquad p = \text{clamp}\left(\frac{C / (R_{max} + U) - 0.6}{0.4},\, 0,\, 1\right)$$
+
+**Salary needed** runs the model backwards. It searches upward in steps of 500 dollars for the lowest salary that passes both constraints. A search is used because the tax function has corners, so there is no single formula to invert.
+
 ## How it works
 
 ```

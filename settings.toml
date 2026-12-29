@@ -1,0 +1,30 @@
+# Every number Home Finder uses to judge a home. Change one here and every result follows it.
+
+[rules]
+income_multiple = 3.0        # landlords usually ask for monthly income of 3 times the rent
+target_share = 0.40          # aim for rent at or under this share of take-home pay
+keep_share = 0.30            # at least this share of take-home must be left after rent and every bill
+low_price_share = 0.70       # a rent under this share of similar homes counts as a warning sign
+
+[score]                      # the most points each part can add, out of 100
+budget = 55
+area = 20
+transit = 10
+wants = 15
+
+# Estimates for one person in California, tax year 2026, standard deduction, wages only.
+# Sources: IRS Publication 505, Social Security Administration, California FTB and EDD.
+[tax]
+year = 2026
+social_security = 0.062
+social_security_limit = 184500
+medicare = 0.0145
+medicare_extra = 0.009
+medicare_extra_over = 200000
+state_disability = 0.013
+federal_deduction = 16100
+state_deduction = 5900
+state_credit = 158
+# Each pair is [income up to, rate]. The last rate has no upper limit.
+federal = [[12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24], [256225, 0.32], [640600, 0.35], [inf, 0.37]]
+state = [[11456, 0.01], [27157, 0.02], [42861, 0.04], [59498, 0.06], [75197, 0.08], [384109, 0.093], [460927, 0.103], [768213, 0.113], [inf, 0.123]]

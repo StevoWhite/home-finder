@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home Finder</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="logo.svg">
+</head>
+<body>
+<header>
+  <a class="logo" href="#"><img src="logo.svg" alt="" width="34" height="34">Home Finder</a>
+  <nav>
+    <button id="tab-all" aria-pressed="true">Homes for you</button>
+    <button id="tab-saved" aria-pressed="false">Saved <b id="saved-count">0</b></button>
+  </nav>
+  <span class="sample">Sample listings</span>
+</header>
+<main>
+  <form id="budget" aria-label="Your budget and wishes">
+    <label class="salary">Your salary<span><i>$</i><input id="salary" inputmode="numeric" value="75,000" autocomplete="off"></span></label>
+    <input id="salary-slide" type="range" min="40000" max="160000" step="1000" value="75000" aria-label="Salary">
+    <div class="limits">
+      <div><small>Aim for rent of</small><strong id="target"></strong></div>
+      <div><small>Never over</small><strong id="most"></strong></div>
+    </div>
+    <div id="split" class="split" role="img"></div>
+    <ul id="legend"></ul>
+    <label class="row">Save each month <output id="savings-out"></output><input id="savings" type="range" min="0" max="40" value="20"></label>
+    <details>
+      <summary>My monthly costs</summary>
+      <label>Food<span><i>$</i><input id="food" type="number" min="0" max="10000" value="430"></span></label>
+      <label>Car or transit<span><i>$</i><input id="transport" type="number" min="0" max="10000" value="300"></span></label>
+      <label>Phone, insurance, loans<span><i>$</i><input id="other" type="number" min="0" max="10000" value="165"></span></label>
+      <label>Already saved to move<span><i>$</i><input id="saved" type="number" min="0" max="1000000" value="0"></span></label>
+    </details>
+    <fieldset><legend>Bedrooms</legend>
+      <label><input type="checkbox" name="beds" value="0" checked><span>Studio</span></label>
+      <label><input type="checkbox" name="beds" value="1" checked><span>1</span></label>
+      <label><input type="checkbox" name="beds" value="2"><span>2</span></label>
+    </fieldset>
+    <fieldset><legend>Must have</legend>
+      <label><input type="checkbox" name="wants" value="parking"><span>Parking</span></label>
+      <label><input type="checkbox" name="wants" value="laundry"><span>In-unit laundry</span></label>
+      <label><input type="checkbox" name="wants" value="pets"><span>Pets OK</span></label>
+    </fieldset>
+    <fieldset id="areas"><legend>Areas</legend></fieldset>
+  </form>
+  <section aria-live="polite">
+    <h1 id="headline">Finding homes</h1>
+    <p id="sub"></p>
+    <div id="homes"></div>
+    <p class="foot">Homes, prices and pictures are made up to show how the app works. Take-home pay is an estimate for one person in California, not tax or financial advice.</p>
+  </section>
+</main>
+<dialog id="detail" aria-label="Home details"></dialog>
+<script src="app.js"></script>
+</body>
+</html>

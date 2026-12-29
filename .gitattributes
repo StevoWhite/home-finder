@@ -1,2 +1,2 @@
-*.bat text eol=crlf
-*.py linguist-language=Python
+*.bat text eol=crlf linguist-detectable=false
+*.py linguist-language=Python linguist-detectable
